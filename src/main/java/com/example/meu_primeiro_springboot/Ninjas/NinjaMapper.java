@@ -11,6 +11,7 @@ public class NinjaMapper {
 
         ninjaModel.setId(ninjaDTO.getId());
         ninjaModel.setNome(ninjaDTO.getNome());
+        ninjaModel.setEmail(ninjaDTO.getEmail());
         ninjaModel.setImgUrl(ninjaDTO.getImgUrl());
         ninjaModel.setIdade(ninjaDTO.getIdade());
         ninjaModel.setRank(ninjaDTO.getRank());

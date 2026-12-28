@@ -7,6 +7,7 @@ import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import javax.swing.plaf.LabelUI;
 import java.util.List;
 
 @RestController
@@ -35,22 +36,38 @@ public class NinjaController {
 
     // Mostrar todos os ninjas (READ) ----------- GET
     @GetMapping("/listar")
-        public List<NinjaDTO> listarNinjas() {
-            return ninjaService.listarNinjas();
+        public ResponseEntity<List<NinjaDTO>> listarNinjas() {
+            List<NinjaDTO> ninjas = ninjaService.listarNinjas();
+            return ResponseEntity.ok(ninjas);
         }
 
     // Mostrar ninja com ID (READ) ------------ GET
     @GetMapping("/listar/{id}")
-    public NinjaDTO listarNinjasPorId(@PathVariable Long id) {
-        // @PathVariable: pega o valor que vem na própria URL, no lugar de {id},
-        // e coloca na variável "id" do método.
-        // Exemplo: GET /ninjas/listar/5  ->  id = 5
-        return ninjaService.listaNinjaId(id);
+    public ResponseEntity<String> listarNinjasPorId(@PathVariable Long id) {
+        // @PathVariable: pega o valor que vem na própria URL, no lugar de {id}
+        NinjaDTO ninja = ninjaService.listaNinjaId(id);
+
+        if (ninja != null){
+
+            return ResponseEntity.ok("Ninja encontrado: " + ninja.getNome());
+        }
+        else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("O ninja com o id " + id + " não foi encontrado");
+        }
+
     }
     //Alterar dado do ninja (UPDATE) ----------------- PUT
-    @PutMapping("/atualizar")
-    public NinjaDTO atualizarNinja (long id, NinjaDTO ninjaDTO){
-        return ninjaService.atualizarNinja(id, ninjaDTO);
+    @PutMapping("/atualizar/{id}")
+    public ResponseEntity<?> atualizarNinja (@PathVariable Long id, @RequestBody NinjaDTO ninjaAtualizado){
+
+        NinjaDTO ninja = ninjaService.atualizarNinja(id, ninjaAtualizado);
+
+        if (ninja != null ) {
+            return ResponseEntity.ok(ninja);
+        }
+        else {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("O ninja com o id " + id + " não foi encontrado");
+        }
     }
 
     // Deletar Ninja (DELETE) ----------------- DELETE
